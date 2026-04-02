@@ -6,7 +6,7 @@ import { useNavigate } from "react-router";
 
 
 export default function Products() {
-  const { items, loading, error, addToCart } = useAppProvider();
+  const { items, loading, error, addToCart, addToWish } = useAppProvider();
   const [searchParams] = useSearchParams(); 
   const navigate = useNavigate();
 
@@ -103,6 +103,14 @@ export default function Products() {
                   Add to Cart
                 </button>
               </div>
+               <button
+                  onClick={() => {
+                    addToWish(item);
+                  }}
+                  className="w-full bg-green-500 hover:bg-green-600 text-white py-2 rounded-lg text-xs md:text-sm font-bold transition-colors active:scale-95"
+                >
+                  ❤️
+                </button>
             </div>
           ))}
         </div>
